@@ -1,0 +1,99 @@
+@startuml teste
+' -------------------
+' Classes de Domínio
+' -------------------
+class Robot {
+    +moveForward()
+    +moveBackward()
+    +rotateClockwise()
+    +rotateCounterClockwise()
+    +publishPosition()
+}
+
+class RobotPlayer {
+    +receiveCommand()
+    +updatePosition()
+    +publishPosition()
+}
+
+class RobotEnemy {
+    +updateAction()
+    +publishPosition()
+}
+
+class ControladorComportamento {
+    +decidirProximaAcao()
+}
+
+class GerenciadorDeEnemys {
+    +atualizarTodos()
+    +reiniciar()
+}
+
+class GameController {
+    +verificarColisoes()
+    +verificarObjetivo()
+    +reiniciarFase()
+    +calcularPontuacao()
+}
+
+class Relogio {
+    +iniciarContagem()
+    +pararContagem()
+    +calcularPontuacao()
+}
+
+class Mapa {
+    +carregarMapa()
+    +obterObjetivo()
+    +obterLimites()
+}
+
+class Obstaculo {
+    +getPosicao()
+    +getTamanho()
+}
+
+class InterfaceGazebo {
+    +atualizarModeloGazebo()
+    +sincronizarPosicoes()
+}
+
+class InterfacePlayerRobotPlayer {
+    +detectarEntrada()
+    +publicarComando()
+    +reiniciar()
+}
+
+' -------------------
+' Heranças
+' -------------------
+RobotPlayer --|> Robot
+RobotEnemy --|> Robot
+
+' -------------------
+' Composições
+' -------------------
+GameController *-- Mapa
+GameController *-- Relogio
+GerenciadorDeEnemys *-- RobotEnemy
+RobotEnemy *-- ControladorComportamento
+Mapa *-- Obstaculo
+
+' -------------------
+' Publicação/Assinatura (ROS)
+' -------------------
+InterfacePlayerRobotPlayer --> RobotPlayer : publica Comando.msg
+RobotPlayer --> GameController : publica Posicao.msg
+RobotEnemy --> GameController : publica Posicao.msg
+GameController --> Relogio : publica SolicitarPontuacao.msg
+Relogio --> GameController : publica Pontuacao.msg
+GameController --> InterfaceGazebo : publica Posicao.msg
+GameController --> RobotPlayer : publica ResetFase.msg
+GameController --> RobotEnemy : publica ResetFase.msg
+GameController --> Relogio : publica ResetFase.msg
+GameController --> InterfacePlayerRobotPlayer : publica ResetFase.msg
+GameController --> Interface : publica EventoColisao.msg
+GameController --> Interface : publica FaseFinalizada.msg
+
+@enduml

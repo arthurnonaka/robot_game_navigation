@@ -1,0 +1,68 @@
+GameSetup:
+  StageSetups:
+    - id: 1
+      start_time_in_seconds: 60
+      map_sdf_file: "/home/nonaka/projects/ros2_ws/src/robot_game_navigation/worlds/world1.sdf"
+      player_start_position:
+        x: 0.0
+        y: 0.0
+        angle: 0.0
+      enemies_number: 2
+      enemies_start_position:
+        - { x: 5.0, y: 3.0, angle: 180.0 }
+        - { x: -4.0, y: 2.0, angle: 90.0 }
+      static_obstacles_number: 3
+      static_obstacles_start_position:
+        - { x: 2.0, y: 1.0, angle: 0.0 }
+        - { x: -3.0, y: 4.0, angle: 0.0 }
+        - { x: 0.0, y: -2.0, angle: 0.0 }
+      player_goal:
+        x: 10.0
+        y: 10.0
+        angle: 0.0
+
+    - id: 2
+      start_time_in_seconds: 10
+      map_sdf_file: "/home/nonaka/projects/ros2_ws/src/robot_game_navigation/worlds/world2.sdf"
+      player_start_position:
+        x: 0
+        y: 0
+        angle: 0
+      enemies_number: 3
+      enemies_start_position:
+        - { x: 6.0, y: -2.0, angle: 270.0 }
+        - { x: -6.0, y: 3.0, angle: 180.0 }
+        - { x: 0.0, y: 5.0, angle: 90.0 }
+      static_obstacles_number: 2
+      static_obstacles_start_position:
+        - { x: -1.0, y: -3.0, angle: 0.0 }
+        - { x: 3.0, y: 3.0, angle: 0.0 }
+      player_goal:
+        x: 9
+        y: 9
+        angle: 180.0
+
+    - id: 3
+      start_time_in_seconds: 30
+      map_sdf_file: "/home/nonaka/projects/ros2_ws/src/robot_game_navigation/worlds/world3.world"
+      player_start_position:
+        x: 0.0
+        y: 0.0
+        angle: 1.57
+      enemies_number: 0
+      enemies_start_position:
+        - { x: 3.0, y: 3.0, angle: 0.0 }
+        - { x: -3.0, y: -3.0, angle: 90.0 }
+        - { x: 4.0, y: -4.0, angle: 180.0 }
+        - { x: -4.0, y: 4.0, angle: 270.0 }
+      static_obstacles_number: 5
+      static_obstacles_start_position:
+        - { x: 0.0, y: 2.0, angle: 0.0 }
+        - { x: 1.5, y: -1.0, angle: 0.0 }
+        - { x: -2.5, y: 3.5, angle: 0.0 }
+        - { x: 2.0, y: -3.0, angle: 0.0 }
+        - { x: -3.0, y: 1.0, angle: 0.0 }
+      player_goal:
+        x: 0.0
+        y: -9.0
+        angle: 0.0
